@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kashmir Pizza | Craft Pizza Studio</title>
+
+  <!-- Modern Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0f;
+      --bg-2: #131318;
+      --card: #1a1a22;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --text: #c9c9d1;
+      --white: #f4f4f6;
+      --glow: 0 0 20px rgba(139, 92, 246, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+  .container {
+      width: 92%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+  .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      color: white;
+      border-radius: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+  .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(148, 9, 9, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+  .btn:hover::before {
+      left: 100%;
+    }
+
+  .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow);
+    }
+
+  .btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+  .section-head {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+  .section-head h2 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--white), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+  .section-head p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #8b8b97;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(12, 12, 15, 0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+  .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+    }
+
+  .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+  .logo span {
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+  .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+  .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+  .nav-links a {
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+  .nav-links a:hover {
+      color: var(--purple);
+    }
+
+  .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+  .hamburger span {
+      width: 25px;
+      height: 2px;
+      background: var(--white);
+      transition: 0.3s;
+    }
+
+    /* ========== HERO CAROUSEL ========== */
+  .hero {
+      margin-top: 80px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+  .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 90vh;
+    }
+
+  .slide {
+      min-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(rgba(12,12,15,0.7), rgba(12,12,15,0.9)), var(--img) center/cover;
+      opacity: 0;
+      position: absolute;
+      transition: opacity 1s ease;
+    }
+
+  .slide.active {
+      opacity: 1;
+      position: relative;
+    }
+
+  .slide-content {
+      max-width: 800px;
+    }
+
+  .slide h1 {
+      font-size: clamp(2.5rem, 9vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      font-weight: 900;
+    }
+
+  .slide p {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      margin-bottom: 2.5rem;
+      color: #b5b5c0;
+    }
+
+  .carousel-dots {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+  .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+  .dot.active {
+      background: var(--purple #8b5cf6);
+      width: 30px;
+      border-radius: 10px;
+    }
+
+    /* ========== ABOUT ========== */
+  .about {
+      background: var(--bg-2);
+    }
+
+  .about-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4rem;
+      align-items: center;
+    }
+
+  .about-img {
+      flex: 1 1 400px;
+    }
+
+  .about-img img {
+      border-radius: 20px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+  .about-img:hover img {
+      transform: perspective(1000px) rotateY(5deg) scale(1.02);
+      box-shadow: var(--glow);
+    }
+
+  .about-content {
+      flex: 1 1 400px;
+    }
+
+  .about-content h3 {
+      color: var(--cyan);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+  .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+  .feature {
+      flex: 1 1 200px;
+      display: flex;
+      gap: 1rem;
+      align-items: start;
+    }
+
+  .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--card);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    /* ========== MENU ========== */
+  .menu-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+  .pizza-item {
+      flex: 1 1 300px;
+      max-width: 380px;
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #22222a;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+  .pizza-item:hover {
+      transform: translateY(-8px);
+      border-color: var(--purple);
+      box-shadow: var(--glow);
+    }
+
+  .pizza-img {
+      height: 250px;
+      overflow: hidden;
+    }
+
+  .pizza-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+  .pizza-item:hover.pizza-img img {
+      transform: scale(1.1) rotate(2deg);
+    }
+
+  .pizza-details {
+      padding: 1.8rem;
+    }
+
+  .pizza-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 0.8rem;
+    }
+
+  .pizza-price {
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .par{
+        color: rgb(2, 2, 2);
+    }
+
+    /* ========== SELECTED PIZZAS ========== */
+  .selected {
+      background: var(--bg-2);
+    }
+
+  .selected-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+      background: var(--card);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+  .selected-img {
+      flex: 1 1 350px;
+    }
+
+  .selected-img img {
+      border-radius: 16px;
+    }
+
+  .selected-info {
+      flex: 1 1 350px;
+    }
+
+  .selected-info h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ========== TESTIMONIAL ========== */
+  .test-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+  .review {
+      flex: 1 1 320px;
+      max-width: 400px;
+      background: var(--card);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid #22222a;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+  .review::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--purple);
+      opacity: 0.1;
+      font-family: 'Outfit';
+    }
+
+  .review:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+    }
+
+  .review-footer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+  .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+    }
+
+    /* ========== CONTACT ========== */
+  .contact {
+      background: var(--bg-2);
+    }
+
+  .contact-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4rem;
+    }
+
+  .contact-info {
+      flex: 1 1 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+  .info-box {
+      display: flex;
+      gap: 1rem;
+      align-items: start;
+    }
+
+  .info-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--card);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+  .contact-form {
+      flex: 1 1 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+  .contact-form input,
+  .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border: 1px solid #22222a;
+      border-radius: 12px;
+      color: var(--white);
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #08080a;
+      padding: 4rem 0 2rem;
+    }
+
+  .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+  .footer-col {
+      flex: 1 1 200px;
+    }
+
+  .footer-col h4 {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+  .footer-col a {
+      display: block;
+      margin-bottom: 0.8rem;
+      color: #8b8b97;
+      transition: color 0.3s;
+    }
+
+  .footer-col a:hover {
+      color: var(--cyan);
+    }
+
+  .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid #1a1a22;
+      color: #6b6b75;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        padding: 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.4s ease;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+      }
+    .nav-links.active {
+        transform: translateX(0);
+      }
+    .hamburger {
+        display: flex;
+      }
+    .nav-menu.btn {
+        display: none;
+      }
+    .about-content,.about-img {
+        text-align: center;
+      }
+    .features {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 4rem 0;
+      }
+    .selected-wrap {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">Kashmir<span>Pizza</span></a>
+      <nav class="nav-menu">
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="#menu" class="btn">Order Now</a>
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO CAROUSEL -->
+  <section class="hero" id="home">
+    <div class="carousel-track">
+      <div class="slide active" style="--img: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070')">
+        <div class="slide-content" data-aos="fade-up">
+          <h1>Future of Pizza is Here</h1>
+          <p>Wood-fired perfection meets modern flavor. Crafted by AI, baked by humans.</p>
+          <a href="#menu" class="btn">Explore Menu →</a>
+        </div>
+        </div>
+      <div class="slide" style="--img: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070')">
+        <div class="slide-content">
+          <h1>48-Hour Fermented Dough</h1>
+          <p>We let science do the work. You taste the difference in every bite.</p>
+          <a href="#about" class="btn">Our Process →</a>
+        </div>
+      </div>
+      <div class="slide" style="--img: url('https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=2070')">
+        <div class="slide-content">
+          <h1>Delivered in 25 Minutes</h1>
+          <p>Or your next order is on us. Track your pizza in real-time.</p>
+          <a href="#contact" class="btn">Order Now →</a>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots">
+      <span class="dot active" data-slide="0"></span>
+      <span class="dot" data-slide="1"></span>
+      <span class="dot" data-slide="2"></span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-aos="fade-up">About Kashmir Pizza</h2>
+        <p data-aos="fade-up" data-aos-delay="100">We’re not just a pizza shop. We’re a flavor lab obsessed with the perfect slice.</p>
+      </div>
+      <div class="about-wrap">
+        <div class="about-img" data-aos="fade-right">
+          <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?q=80&w=2069" alt="Chef making pizza">
+        </div>
+        <div class="about-content" data-aos="fade-left">
+          <h3>OUR STORY</h3>
+          <h2>Reinventing Pizza Since 2020</h2>
+          <p>Kashmir Pizza started in a garage with a broken oven and a big idea: use tech and tradition together. Today we run 900°F wood-fired ovens, AI-assisted dough monitoring, and source ingredients within 50 miles.</p>
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">🔥</div>
+              <div>
+                <h4>Wood-Fired</h4>
+                <p>900°F ovens</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🌱</div>
+              <div>
+                <h4>Local</h4>
+                <p>Farm ingredients</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">⚡</div>
+              <div>
+                <h4>Fast</h4>
+                <p>25min delivery</p>
+              </div>
+            <div class="feature">
+              <div class="feature-icon">🤖</div>
+              <div>
+                <h4>Smart</h4>
+                <p>AI quality check</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-aos="fade-up"></style>Our Menu</style></h2>
+        <p class="par" data-aos="fade-up" data-aos-delay="100" ><h5 style="color:rgb(240, 239, 245);">Click any pizza to feature it below. All made fresh to order.</h6></p>
+      </div>
+      <div class="menu-wrap">
+        <div class="pizza-item" data-aos="zoom-in" onclick="selectPizza('Quantum Margherita', '$13', 'https://images.unsplash.com/photo-1574071314022-1c0b5c062838?q=80&w=2070', 'Classic base upgraded with buffalo mozzarella and 24-month aged parmesan.')">
+          <div class="pizza-img">
+            <img src="https://www.bing.com/th/id/OIP.37WfcdXoCKAr7tUJ0I3-TgHaE8?w=193&h=135&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="Margherita">
+          </div>
+          <div class="pizza-details">
+            <div class="pizza-top">
+              <h3>Quantum Margherita</h3>
+              <span class="pizza-price">$13</span>
+            </div>
+            <p>San Marzano DOP, buffalo mozzarella, basil oil<br>
+          <button class="btn" onclick="this.textContent='Added ✓'; setTimeout(()=>this.textContent='Add to Cart →', 2000)">Add to Cart →</button></p>
+          </div>
+        </div>
+        <div class="pizza-item" data-aos="zoom-in" data-aos-delay="100" onclick="selectPizza('Cyber Pepperoni', '$15', 'https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=2080', 'Double layer of cupping pepperoni with hot honey drizzle. Fan favorite.')">
+          <div class="pizza-img">
+            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=2080" alt="Pepperoni">
+          </div>
+          <div class="pizza-details">
+            <div class="pizza-top">
+              <h3>Cyber Pepperoni</h3>
+              <span class="pizza-price">$15</span>
+            </div>
+            <p>Cup pepperoni, hot honey, aged mozzarella<br>
+          <button class="btn" onclick="this.textContent='Added ✓'; setTimeout(()=>this.textContent='Add to Cart →', 2000)">Add to Cart →</button></p>
+          </div>
+        </div>
+        <div class="pizza-item" data-aos="zoom-in" data-aos-delay="200" onclick="selectPizza('Neon BBQ', '$17', 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?q=80&w=2022', 'Smoked chicken, house BBQ sauce, pickled red onion, cilantro finish.')">
+          <div class="pizza-img">
+            <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?q=80&w=2022" alt="BBQ">
+          </div>
+          <div class="pizza-details">
+            <div class="pizza-top">
+              <h3>Neon BBQ</h3>
+              <span class="pizza-price">$17</span>
+            </div>
+            <p>Smoked chicken, BBQ sauce, red onion<br>
+          <button class="btn" onclick="this.textContent='Added ✓'; setTimeout(()=>this.textContent='Add to Cart →', 2000)">Add to Cart →</button></p>
+          </div>
+        </div>
+        <div class="pizza-item" data-aos="zoom-in" data-aos-delay="300" onclick="selectPizza('Matrix Veggie', '$16', 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=2035', 'Roasted seasonal vegetables, whipped ricotta base, truffle oil.')">
+          <div class="pizza-img">
+            <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=2035" alt="Veggie">
+          </div>
+          <div class="pizza-details">
+            <div class="pizza-top">
+              <h3>Matrix Veggie</h3>
+              <span class="pizza-price">$16</span>
+            </div>
+            <p>Seasonal veg, whipped ricotta, truffle<br>
+          <button class="btn" onclick="this.textContent='Added ✓'; setTimeout(()=>this.textContent='Add to Cart →', 2000)">Add to Cart →</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED PIZZAS -->
+  <section class="selected" id="selected">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-aos="fade-up">Featured Pizza</h2>
+        <p data-aos="fade-up" data-aos-delay="100">Select from menu above to update this section</p>
+      </div>
+      <div class="selected-wrap" data-aos="fade-up">
+        <div class="selected-img">
+          <img id="selectedImg" src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?q=80&w=2022" alt="Selected Pizza">
+        </div>
+        <div class="selected-info">
+          <h3 id="selectedName">Neon BBQ</h3>
+          <p id="selectedPrice" style="color: var(--purple); font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem;">$17</p>
+          <p id="selectedDesc">Classic base upgraded with buffalo mozzarella and 24-month aged parmesan.</p>
+          <br>
+          <button class="btn" onclick="this.textContent='Added ✓'; setTimeout(()=>this.textContent='Add to Cart →', 2000)">Add to Cart →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-aos="fade-up">Customer Reviews</h2>
+        <p data-aos="fade-up" data-aos-delay="100"><h5 style="color: #f4f4f6;">4.9★ average from 2,000+ orders this month.</h5></p>
+      </div>
+      <div class="test-wrap">
+        <div class="review" data-aos="fade-up">
+          <p>The Quantum Margherita changed my life. Crust has perfect char, sauce is bright. I order twice a week now.</p>
+          <div class="review-footer">
+            <div class="avatar"></div>
+            <div>
+              <h4>Alex Chen</h4>
+              <p style="font-size: 0.9rem; color: #8b8b97;">Verified Customer</p>
+            </div>
+          </div>
+        </div>
+        <div class="review" data-aos="fade-up" data-aos-delay="100">
+          <p>Fastest delivery in the city and it’s actually hot. The website is sick too. Cyber Pepperoni + hot honey = 🔥</p>
+          <div class="review-footer">
+            <div class="avatar"></div>
+            <div>
+              <h4>Maya Rodriguez</h4>
+              <p style="font-size: 0.9rem; color: #8b8b97;">Local Guide</p>
+            </div>
+          </div>
+        </div>
+        <div class="review" data-aos="fade-up" data-aos-delay="200">
+          <p>I’m vegan and the Matrix Veggie with vegan cheese option is incredible. Finally a place that gets it.</p>
+          <div class="review-footer">
+            <div class="avatar"></div>
+            <div>
+              <h4>Jordan Kim</h4>
+              <p style="font-size: 0.9rem; color: #8b8b97;">Monthly Subscriber</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-aos="fade-up">Contact Us</h2>
+        <p data-aos="fade-up" data-aos-delay="100">Catering, feedback, or just want to talk pizza? Hit us up.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info" data-aos="fade-right">
+          <div class="info-box">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>Azad Kashmir Muzzfrabad<br>Open 11AM - 2AM Daily</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+92 *** ******<br>Text for pickup orders from Kashmir pizza</p>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>Abdullah@Kashmirpizza.com<br>Response in under 1 hour</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" data-aos="fade-left" onsubmit="event.preventDefault(); this.reset(); alert('Message sent! We\'ll reply ASAP.');">
+          <input type="text" placeholder="Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="text" placeholder="Subject">
+          <textarea rows="5" placeholder="Your message..." required></textarea>
+          <button type="submit" class="btn">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-wrap">
+        <div class="footer-col">
+          <h4 class="logo">Kashmir<span>Pizza</span></h4>
+          <p style="color: #8b8b97; margin-top: 1rem;">Craft pizza studio. Wood-fired since 2020. Built different.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="footer-col">
+          <h4>Order</h4>
+          <a href="#menu">Full Menu</a>
+          <a href="#">Catering</a>
+          <a href="#">Gift Cards</a>
+          <a href="#">Track Order</a>
+        </div>
+        <div class="footer-col">
+          <h4>Social</h4>
+          <a href="#">Instagram</a>
+          <a href="#">TikTok</a>
+          <a href="#">Twitter/X</a>
+          <a href="#">Discord</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Kashmir Pizza Studio. All rights reserved....
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // AOS Init
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    // Hamburger Menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // Carousel
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(n) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = n;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+    setInterval(() => goToSlide((current + 1) % slides.length), 6000);
+
+    // Select Pizza Function
+    function selectPizza(name, price, img, desc) {
+      document.getElementById('selectedName').textContent = name;
+      document.getElementById('selectedPrice').textContent = price;
+      document.getElementById('selectedImg').src = img;
+      document.getElementById('selectedDesc').textContent = desc;
+      document.getElementById('selected').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
